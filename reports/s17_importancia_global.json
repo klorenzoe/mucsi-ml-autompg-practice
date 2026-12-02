@@ -1,0 +1,22 @@
+{
+  "run_id": "07e57ca0b51e418f90eb830b6cd1ebb8",
+  "datos_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+  "importancias": [
+    0.5817999999999998,
+    0.38847499999999985,
+    0.5780749999999997,
+    0.8374249999999996,
+    0.32779999999999987,
+    1.5023499999999996,
+    0.17902499999999988
+  ],
+  "features": [
+    "cylinders",
+    "displacement",
+    "horsepower",
+    "weight",
+    "acceleration",
+    "model_year",
+    "origin"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "07e57ca0b51e418f90eb830b6cd1ebb8",
+  "datos_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+  "media": {
+    "model_year": 1.5023499999999996,
+    "weight": 0.8374249999999996,
+    "cylinders": 0.5817999999999998,
+    "horsepower": 0.5780749999999997,
+    "displacement": 0.38847499999999985,
+    "acceleration": 0.32779999999999987,
+    "origin": 0.17902499999999988
+  },
+  "std": {
+    "model_year": 0.20829579928553527,
+    "weight": 0.2103635558384578,
+    "cylinders": 0.2105041210998019,
+    "horsepower": 0.12698917522765488,
+    "displacement": 0.15300880080897306,
+    "acceleration": 0.06334299487709748,
+    "origin": 0.08833136829575332
+  }
+}
