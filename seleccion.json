@@ -1,0 +1,14 @@
+{
+  "run_id": "07e57ca0b51e418f90eb830b6cd1ebb8",
+  "model_uri": "models:/m-c10a9cdf6e5c413ab364243208b41021",
+  "parametros": {
+    "model": "knn",
+    "seed": 42,
+    "folds": 3,
+    "neighbors": 5
+  },
+  "mae_cv": 2.1827044025157236,
+  "data_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+  "git_commit": "94d5a0bc04825469a51cde0fbfbef347cd4be44e",
+  "prediccion_ejemplo": 25.54
+}

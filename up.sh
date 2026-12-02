@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-MLFLOW_HOST="${MLFLOW_HOST:-${CODESPACE_NAME}-5000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}}"
+MLFLOW_HOST="${MLFLOW_HOST:-${CODESPACE_NAME}-5001.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}}"
 mkdir -p tracking/artifacts
 
 mlflow server \
   --host 0.0.0.0 \
-  --port 5000 \
+  --port 5001 \
   --workers 1 \
   --backend-store-uri sqlite:///tracking/mlflow.db \
   --artifacts-destination ./tracking/artifacts \

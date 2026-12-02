@@ -1,12 +1,18 @@
 import argparse
 import hashlib
 import io
+import json
+import subprocess
+from pathlib import Path
 from urllib.request import urlopen
 
 import pandas as pd
 from sklearn.model_selection import KFold, cross_val_score, train_test_split
 
 from model import EJEMPLO, ENTRADAS, SEED, URL_AUTOS, construir_pipeline
+
+import mlflow
+import mlflow.sklearn
 
 
 def train(name, neighbors):
@@ -48,6 +54,41 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     pipeline, maes, digest, example = train(args.model, args.neighbors)
+
+    mlflow.set_tracking_uri("http://localhost:5001")
+    mlflow.set_experiment("SESION 16 Auto MPG")
+    with mlflow.start_run() as run:
+        pipeline, maes, digest, ejemplo = train(args.model, args.neighbors)
+
+        parameters = {"model": args.model, "seed": SEED, "folds": 3}
+        if args.model == "knn":
+            parameters["neighbors"] = args.neighbors
+
+        mlflow.log_params(parameters)
+        mlflow.log_metric("mae_cv", float(maes.mean()))
+        mlflow.log_metric("std_cv", float(maes.std()))
+
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode("utf-8").strip()
+        mlflow.set_tag("git_commit", commit)
+        mlflow.set_tag("datos_sha256", digest)
+        mlflow.log_dict({"mae_for_fold": maes.tolist()}, "cv.json")
+
+        info = mlflow.sklearn.log_model(pipeline, name="pipeline", code_paths=["model.py"], input_example=ejemplo, pip_requirements="requirements.txt")
+
+        candidato = {
+            "run_id": run.info.run_id,
+            "model_uri": info.model_uri,
+            "parametros": parameters,
+            "mae_cv": float(maes.mean()),
+            "data_sha256": digest,
+            "git_commit": commit,
+            "prediccion_ejemplo": float(pipeline.predict(example)[0])
+        }
+
+    Path("artifacts").mkdir(exist_ok=True)
+    ruta = Path("artifacts") / f"{args.model}_{args.neighbors}.json"
+    ruta.write_text(json.dumps(candidato, indent=2))
+    print("Candidato:", ruta)
 
     print(
         {
